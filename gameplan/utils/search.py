@@ -7,7 +7,7 @@ import json
 import frappe
 from frappe.utils import cstr
 from redis.commands.search.field import TagField, TextField
-from redis.commands.search.indexDefinition import IndexDefinition
+from redis.commands.search.index_definition import index_definition
 from redis.commands.search.query import Query
 from redis.exceptions import ResponseError
 
@@ -22,7 +22,7 @@ class Search:
 			self.schema.append(frappe._dict(field))
 
 	def create_index(self):
-		index_def = IndexDefinition(
+		index_def = index_definition(
 			prefix=[f"{self.redis.make_key(self.prefix).decode()}:"],
 		)
 		schema = []
